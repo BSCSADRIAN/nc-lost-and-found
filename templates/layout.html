@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Finder | Lost & Found</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 min-h-screen flex flex-col">
+
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center space-x-2">
+                        <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-md">
+                            <i class="fa-solid fa-compass text-xl"></i>
+                        </div>
+                        <span class="font-bold text-xl bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">CampusFinder</span>
+                    </a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    {% if session.username %}
+                        <a href="/report" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all shadow-sm">
+                            <i class="fa-solid fa-plus mr-1"></i> Report Item
+                        </a>
+                        {% if session.is_admin %}
+                            <a href="/admin" class="text-amber-600 bg-amber-50 hover:bg-amber-100 px-3 py-2 rounded-lg text-sm font-semibold transition-all">
+                                Admin Hub
+                            </a>
+                        {% endif %}
+                        <div class="flex items-center space-x-3 border-l border-gray-200 pl-4">
+                            <span class="text-sm font-medium text-gray-700"><i class="fa-regular fa-user mr-1"></i> {{ session.username }}</span>
+                            <a href="/logout" class="text-gray-400 hover:text-red-500 transition-colors">
+                                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                            </a>
+                        </div>
+                    {% else %}
+                        <a href="/login" class="text-gray-600 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Sign In</a>
+                        <a href="/register" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all shadow-sm">
+                            Get Started
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 mt-4 w-full">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="p-4 mb-4 text-sm rounded-xl flex justify-between items-center shadow-sm 
+                        {% if category == 'error' %} bg-red-50 text-red-700 border border-red-100
+                        {% elif category == 'success' %} bg-emerald-50 text-emerald-700 border border-emerald-100
+                        {% else %} bg-blue-50 text-blue-700 border border-blue-100 {% endif %}">
+                        <span class="flex items-center"><i class="fa-solid fa-circle-info mr-2"></i>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-white border-t border-gray-100 py-6 text-center text-sm text-gray-500 mt-auto">
+        <p>© Campus Lost & Found System. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="space-y-8">
+    <h2 class="text-2xl font-bold text-gray-900">Admin Control Center</h2>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="p-6 border-b border-gray-100">
+            <h3 class="font-bold text-lg text-gray-800">Pending Verification Queue</h3>
+        </div>
+        
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-gray-50 text-xs font-semibold text-gray-500 uppercase">
+                    <tr>
+                        <th class="p-4">Item</th>
+                        <th class="p-4">Status</th>
+                        <th class="p-4">Description</th>
+                        <th class="p-4 text-right">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 text-sm">
+                    {% for item in pending_items %}
+                    <tr>
+                        <td class="p-4 font-semibold text-gray-900">{{ item.title }}</td>
+                        <td class="p-4">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-medium {{ 'bg-red-100 text-red-700' if item.status == 'Lost' else 'bg-emerald-100 text-emerald-700' }}">
+                                {{ item.status }}
+                            </span>
+                        </td>
+                        <td class="p-4 text-gray-600">{{ item.description }}</td>
+                        <td class="p-4 text-right">
+                            <a href="/admin/verify/{{ item.id }}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+                                Approve Report
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="p-6 text-center text-gray-400">No reports awaiting approval.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
